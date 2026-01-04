@@ -1,0 +1,11 @@
+.env
+__pycache__
+.venv
+
+raw_results/
+results2/
+
+run_evals*.sh
+sample.pdf
+*.txt
+!requirements.txt

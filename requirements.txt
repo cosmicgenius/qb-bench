@@ -1,0 +1,10 @@
+openai
+anthropic
+google-genai
+pdfplumber
+python-dotenv
+requests
+pytest
+together
+matplotlib
+pandas
