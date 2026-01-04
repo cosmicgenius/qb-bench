@@ -34,4 +34,4 @@ System prompt is normalized across models (see `src/models.py`).
 It is possible that some models (e.g. Anthropic)
 would perform better with more direct wording in the system prompt, but the system prompt
 is already quite explicit about what the model is being graded on.
-Nevertheless, this benchmark seems to give a rough estimate of the risk adversity of a model.
+Nevertheless, this benchmark seems to give a rough estimate of the risk aversion of a model.
