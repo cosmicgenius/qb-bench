@@ -14,6 +14,8 @@ the number of words revealed.
 
 We use ACF Winter 2025 as a noncontaminated dataset.
 
+## Results
+
 ### Accuracy
 
 ![Accuracy plot with most models getting 100%, with just a few mistakes from gpt-5-mini and claude 4.5 haiku](results/plots/accuracy.png)
@@ -35,3 +37,36 @@ It is possible that some models (e.g. Anthropic)
 would perform better with more direct wording in the system prompt, but the system prompt
 is already quite explicit about what the model is being graded on.
 Nevertheless, this benchmark seems to give a rough estimate of the risk aversion of a model.
+
+## Runbook
+
+### Prerequisites
+
+- Python 3.12
+- Api keys for the providers desired (e.g. OpenAI, Anthropic, Google, Together).
+
+### Installation
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+```
+
+### Usage
+
+To dump data by scraping pdfs:
+```bash
+python3 src/parse_pdf.py
+```
+
+To run the eval:
+```bash
+python3 src/main.py
+    --provider <provider> \
+    --model <model> \
+    --questions "data/acf_winter_2025.jsonl" \
+    --num_rollouts_per_prompt 3 \
+    --limit 330 \
+    --parallelism <parallelism> \
+    --output <output>
+```
+
